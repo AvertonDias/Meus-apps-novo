@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Github, Instagram, Mail, Smartphone } from 'lucide-react';
+import Image from 'next/image';
+import { Github, Instagram, Mail } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -9,9 +10,9 @@ export function Footer() {
           
           {/* Coluna 1: Branding */}
           <div className="col-span-1 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                <Smartphone className="w-6 h-6 text-white" />
+            <Link href="/" className="flex items-center gap-2.5 mb-4 group">
+              <div className="w-8 h-8 rounded-lg overflow-hidden shadow-sm flex items-center justify-center border border-slate-200 dark:border-slate-800 transition-transform group-hover:scale-105">
+                <Image src="/Site img/Site icon.png" alt="Ton Apps" width={32} height={32} className="w-full h-full object-cover" />
               </div>
               <span className="text-xl font-bold tracking-tight dark:text-white">
                 Ton<span className="text-blue-600">Apps</span>
@@ -62,6 +63,9 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/s-28-digital" className="text-muted-foreground hover:text-blue-600 transition-colors">S-28 Digital</Link>
+              </li>
+              <li>
+                <Link href="/visitas" className="text-muted-foreground hover:text-blue-600 transition-colors">Visitas</Link>
               </li>
             </ul>
           </div>

@@ -125,37 +125,67 @@ export default function ControleDonativosPage() {
           <div className="absolute top-0 right-1/3 w-[500px] h-[500px] bg-amber-500/15 rounded-full blur-[140px] animate-pulse" />
           <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[140px]" />
 
-          <div className="container relative z-10 px-4 mx-auto max-w-4xl text-center">
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm font-semibold mb-6">
-                <Coins className="w-4 h-4 text-amber-400" />
-                Sistema de Conferência e Auditoria Financeira para Congregações
-              </div>
+          <div className="container relative z-10 px-4 mx-auto max-w-5xl">
+            <div className="flex flex-col lg:flex-row items-center gap-12 text-center lg:text-left">
+              <motion.div 
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="flex-1"
+              >
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm font-semibold mb-6">
+                  <Coins className="w-4 h-4 text-amber-400" />
+                  Sistema de Conferência e Auditoria Financeira para Congregações
+                </div>
 
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
-                Controle de <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-yellow-400 to-emerald-400">Donativos</span> 🪙
-              </h1>
+                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
+                  Controle de <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-yellow-400 to-emerald-400">Donativos</span> 🪙
+                </h1>
 
-              <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-                O <strong>Controle de Donativos</strong> é um aplicativo moderno e seguro, desenvolvido no formato <strong>PWA (Progressive Web App)</strong>, projetado especificamente para auxiliar secretários de congregações e irmãos designados no controle financeiro, conferência de recibos e preparação de auditorias trimestrais.
-              </p>
+                <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+                  O <strong>Controle de Donativos</strong> é um aplicativo moderno e seguro, desenvolvido no formato <strong>PWA (Progressive Web App)</strong>, projetado especificamente para auxiliar secretários de congregações e irmãos designados no controle financeiro, conferência de recibos e preparação de auditorias trimestrais.
+                </p>
 
-              <div className="flex flex-wrap justify-center gap-4 mb-10">
-                <PwaButton href="https://controle-de-donativos.vercel.app/" className="shadow-amber-600/25 bg-gradient-to-r from-amber-600 to-emerald-600 hover:from-amber-500 hover:to-emerald-500" />
-                <PlayStoreButton href="#" />
-              </div>
+                <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
+                  <PwaButton href="https://controle-de-donativos.vercel.app/" className="shadow-amber-600/25 bg-gradient-to-r from-amber-600 to-emerald-600 hover:from-amber-500 hover:to-emerald-500" />
+                  <PlayStoreButton href="#" />
+                </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Conferência & Auditoria</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Relatórios PDF</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Conformidade LGPD</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Firebase Cloud</span>
-              </div>
-            </motion.div>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-400">
+                  <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Conferência & Auditoria</span>
+                  <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Relatórios PDF</span>
+                  <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Conformidade LGPD</span>
+                  <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Firebase Cloud</span>
+                </div>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2, duration: 0.8 }}
+                className="flex-1 relative hidden lg:flex justify-center"
+              >
+                <div className="relative group">
+                  <div className="absolute -inset-3 bg-gradient-to-r from-amber-500 via-yellow-500 to-emerald-500 rounded-[3rem] blur-2xl opacity-30 group-hover:opacity-50 transition duration-1000 animate-pulse" />
+                  <div className="relative bg-slate-900/90 backdrop-blur-2xl rounded-[2.5rem] p-8 border border-white/10 shadow-2xl overflow-hidden flex flex-col items-center">
+                    <motion.div 
+                      animate={{ y: [0, -10, 0] }}
+                      transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                      className="relative w-60 h-60 flex items-center justify-center p-2"
+                    >
+                      <Image 
+                        src="/ControleDonativos/Icon.png" 
+                        alt="Controle de Donativos Logo" 
+                        width={240} 
+                        height={240} 
+                        className="drop-shadow-2xl rounded-2xl object-contain"
+                        priority
+                      />
+                    </motion.div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
           </div>
         </section>
 

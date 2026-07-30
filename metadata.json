@@ -1,0 +1,6 @@
+{
+  "name": "Vitrine de Apps",
+  "description": "Showcase e catálogo de aplicativos com visuais atraentes, mídia e CTA inteligente",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

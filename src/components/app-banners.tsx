@@ -78,8 +78,8 @@ const apps = [
 
 const comingSoonApps = [
   {
-    title: 'Em breve: "Gestão de Territórios Pro"',
-    description: 'Uma ferramenta avançada para gestão inteligente e mapeamento de territórios.'
+    title: 'Novo Projeto em Desenvolvimento',
+    description: 'Explorando novas soluções digitais práticas e seguras para o seu dia a dia.'
   },
   {
     title: 'Novo Projeto em Desenvolvimento',

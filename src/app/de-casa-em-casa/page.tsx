@@ -1,9 +1,7 @@
 'use client'
 
-import { useState } from 'react';
 import Image from 'next/image';
-import { motion, PanInfo } from 'framer-motion';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { motion } from 'framer-motion';
 import { PwaButton, PlayStoreButton } from '@/components/store-buttons';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
@@ -13,7 +11,6 @@ import {
 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import Link from 'next/link';
 
 const features = [
@@ -66,7 +63,7 @@ const faqs = [
     },
     {
         question: "É seguro usar este aplicativo?",
-        answer: "Sim, a segurança é prioridade. O acesso é restrito e controlado por administradores locais, protegendo as informações da congregação."
+        answer: "Sim, a segurança é prioridade. O acesso é restrito e controlled por administradores locais, protegendo as informações da congregação."
     },
     {
         question: "Como funciona a geração de relatórios?",
@@ -74,45 +71,35 @@ const faqs = [
     }
 ];
 
+const videos = [
+  {
+    id: 'video-1',
+    title: '1 - Como se cadastrar',
+    embedUrl: 'https://www.youtube.com/embed/qyOk9Q9vIhc',
+  },
+  {
+    id: 'video-2',
+    title: '2 - Como cadastrar uma nova congregação',
+    embedUrl: 'https://www.youtube.com/embed/9uWqWaFMDjY',
+  },
+  {
+    id: 'video-3',
+    title: '3 - Add, editar, excluir e reordenar número',
+    embedUrl: 'https://www.youtube.com/embed/9SM5oP5qmcc',
+  },
+  {
+    id: 'video-4',
+    title: '4 - Aceitar usuário pendente',
+    embedUrl: 'https://www.youtube.com/embed/8KR6XVokh8o',
+  },
+  {
+    id: 'video-5',
+    title: '5 - Compartilhar app De Casa em Casa',
+    embedUrl: 'https://www.youtube.com/embed/6BDJDUNeeec',
+  },
+];
+
 export default function DeCasaEmCasaPage() {
-  const screenshots = PlaceHolderImages.filter((img) => img.id.startsWith('de-casa-em-casa-screenshot'));
-  const [selectedImageUrl, setSelectedImageUrl] = useState<string | null>(null);
-
-  // State for zoom and pan
-  const [scale, setScale] = useState(1);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-
-  const handleWheel = (event: React.WheelEvent) => {
-    const newScale = scale + event.deltaY * -0.001;
-    // Clamp scale between 1 and 4
-    const clampedScale = Math.min(Math.max(1, newScale), 4);
-    setScale(clampedScale);
-    if (clampedScale === 1) {
-      setPosition({ x: 0, y: 0 });
-    }
-  };
-
-  const handlePan = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (scale > 1) {
-      setPosition({
-        x: position.x + info.delta.x,
-        y: position.y + info.delta.y,
-      });
-    }
-  };
-  
-  const resetZoom = () => {
-    setScale(1);
-    setPosition({ x: 0, y: 0 });
-  }
-
-  const onOpenChange = (isOpen: boolean) => {
-    if (!isOpen) {
-      setSelectedImageUrl(null);
-      resetZoom();
-    }
-  }
-
   return (
     <div className="flex min-h-screen flex-col bg-white dark:bg-slate-950">
       <main className="flex-1">
@@ -214,76 +201,40 @@ export default function DeCasaEmCasaPage() {
             </div>
         </section>
         
-        {/* GALERIA COM MOCKUPS E ZOOM */}
+        {/* GALERIA COM VÍDEOS DEMONSTRATIVOS */}
         <section id="gallery" className="w-full py-24 border-y border-slate-100 dark:border-slate-800">
              <div className="container px-4">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight italic">O App em Suas Mãos</h2>
+                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight italic">Demonstrações em Vídeo</h2>
                     <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground text-center">
-                        Interface limpa, rápida e intuitiva. Clique para ampliar e veja os detalhes.
+                        Assista aos vídeos curtos e veja as principais funcionalidades do aplicativo De Casa em Casa em ação.
                     </p>
                 </div>
                 <div className="flex items-center justify-center">
-                    <Dialog onOpenChange={onOpenChange}>
-                        <Carousel className="w-full max-w-5xl">
-                            <CarouselContent>
-                            {screenshots.map((shot, index) => (
-                                <CarouselItem key={shot.id} className="md:basis-1/2 lg:basis-1/3 p-4">
-                                    <DialogTrigger asChild onClick={() => setSelectedImageUrl(shot.imageUrl)}>
-                                        <div className="relative group overflow-hidden rounded-[2rem] shadow-2xl cursor-pointer">
-                                            <Image
-                                                src={shot.imageUrl}
-                                                alt={`Captura de tela`}
-                                                width={400}
-                                                height={800}
-                                                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                            />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-purple-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                                        </div>
-                                    </DialogTrigger>
-                                </CarouselItem>
-                            ))}
-                            </CarouselContent>
-                            <CarouselPrevious className="hidden md:flex -left-12" />
-                            <CarouselNext className="hidden md:flex -right-12" />
-                        </Carousel>
-                        
-                        <DialogContent 
-                          className="max-w-none w-[90vw] md:w-auto h-auto md:h-[90vh] p-2 md:p-4 border-none bg-transparent flex items-center justify-center overflow-hidden"
-                        >
-                           <div className="sr-only">
-                              <DialogTitle>Visualização de Imagem</DialogTitle>
-                              <DialogDescription>
-                                  Imagem da captura de tela do aplicativo ampliada para melhor visualização.
-                              </DialogDescription>
-                          </div>
-                          {selectedImageUrl && (
-                            <div className="relative w-full h-full flex items-center justify-center">
-                                <motion.div
-                                    className="relative w-auto h-full cursor-grab active:cursor-grabbing"
-                                    style={{
-                                        scale,
-                                        translateX: position.x,
-                                        translateY: position.y,
-                                    }}
-                                    onWheel={handleWheel}
-                                    onPan={handlePan}
-                                    drag={scale > 1}
-                                    dragConstraints={false}
-                                    dragElastic={0.2}
-                                >
-                                    <Image 
-                                      src={selectedImageUrl}
-                                      alt="Screenshot ampliado"
-                                      width={400}
-                                      height={800}
-                                      className="object-contain h-full w-auto rounded-lg pointer-events-none"
-                                    />
-                                </motion.div>
-                            </div>
-                          )}
-                        </DialogContent>
-                    </Dialog>
+                    <Carousel className="w-full max-w-5xl">
+                        <CarouselContent className="-ml-2 md:-ml-4">
+                        {videos.map((video, index) => (
+                            <CarouselItem key={video.id} className="pl-2 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3">
+                                <div className="flex flex-col items-center p-2">
+                                    <div className="relative w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-black group transition-all duration-300 hover:shadow-purple-500/20">
+                                        <iframe
+                                            src={video.embedUrl}
+                                            title={video.title}
+                                            className="w-full h-full border-0 rounded-3xl"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            allowFullScreen
+                                        />
+                                    </div>
+                                    <span className="mt-3 text-sm font-semibold text-center text-slate-800 dark:text-slate-200">
+                                        {video.title}
+                                    </span>
+                                </div>
+                            </CarouselItem>
+                        ))}
+                        </CarouselContent>
+                        <CarouselPrevious className="hidden md:flex -left-12" />
+                        <CarouselNext className="hidden md:flex -right-12" />
+                    </Carousel>
                 </div>
             </div>
         </section>

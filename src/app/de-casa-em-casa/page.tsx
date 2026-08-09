@@ -1,13 +1,14 @@
 'use client'
 
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { PwaButton, PlayStoreButton } from '@/components/store-buttons';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 import { 
   BarChart2, BotMessageSquare, UserPlus, Route, ListChecks, 
-  KeyRound, Sparkles, CheckCircle2
+  KeyRound, Sparkles, CheckCircle2, Play
 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
@@ -74,32 +75,48 @@ const faqs = [
 const videos = [
   {
     id: 'video-1',
+    videoId: 'qyOk9Q9vIhc',
     title: '1 - Como se cadastrar',
     embedUrl: 'https://www.youtube.com/embed/qyOk9Q9vIhc',
   },
   {
     id: 'video-2',
+    videoId: '9uWqWaFMDjY',
     title: '2 - Como cadastrar uma nova congregação',
     embedUrl: 'https://www.youtube.com/embed/9uWqWaFMDjY',
   },
   {
     id: 'video-3',
+    videoId: '9SM5oP5qmcc',
     title: '3 - Add, editar, excluir e reordenar número',
     embedUrl: 'https://www.youtube.com/embed/9SM5oP5qmcc',
   },
   {
     id: 'video-4',
+    videoId: '8KR6XVokh8o',
     title: '4 - Aceitar usuário pendente',
     embedUrl: 'https://www.youtube.com/embed/8KR6XVokh8o',
   },
   {
     id: 'video-5',
+    videoId: '6BDJDUNeeec',
     title: '5 - Compartilhar app De Casa em Casa',
     embedUrl: 'https://www.youtube.com/embed/6BDJDUNeeec',
   },
 ];
 
 export default function DeCasaEmCasaPage() {
+  const [api, setApi] = useState<CarouselApi>();
+  const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!api) return;
+
+    api.on("select", () => {
+      setPlayingVideoId(null);
+    });
+  }, [api]);
+
   return (
     <div className="flex min-h-screen flex-col bg-white dark:bg-slate-950">
       <main className="flex-1">
@@ -202,30 +219,57 @@ export default function DeCasaEmCasaPage() {
         </section>
         
         {/* GALERIA COM VÍDEOS DEMONSTRATIVOS */}
-        <section id="gallery" className="w-full py-24 border-y border-slate-100 dark:border-slate-800">
+        <section id="gallery" className="w-full py-20 md:py-24 border-y border-slate-100 dark:border-slate-800">
              <div className="container px-4">
-                <div className="text-center mb-16">
+                <div className="text-center mb-10 md:mb-16">
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight italic">Demonstrações em Vídeo</h2>
-                    <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground text-center">
-                        Assista aos vídeos curtos e veja as principais funcionalidades do aplicativo De Casa em Casa em ação.
+                    <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground text-center">
+                        Assista aos vídeos curtos e veja o aplicativo em ação. <span className="font-medium text-purple-600 dark:text-purple-400 block sm:inline">Deslize para o lado 👈 👉 para navegar e toque para reproduzir!</span>
                     </p>
                 </div>
-                <div className="flex items-center justify-center">
-                    <Carousel className="w-full max-w-5xl">
+
+                <div className="flex flex-col items-center justify-center">
+                    <Carousel setApi={setApi} opts={{ loop: true }} className="w-full max-w-5xl">
                         <CarouselContent className="-ml-2 md:-ml-4">
-                        {videos.map((video, index) => (
-                            <CarouselItem key={video.id} className="pl-2 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3">
+                        {videos.map((video) => (
+                            <CarouselItem key={video.id} className="pl-2 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3 select-none">
                                 <div className="flex flex-col items-center p-2">
-                                    <div className="relative w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-black group transition-all duration-300 hover:shadow-purple-500/20">
-                                        <iframe
-                                            src={video.embedUrl}
-                                            title={video.title}
-                                            className="w-full h-full border-0 rounded-3xl"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                            allowFullScreen
-                                        />
+                                    <div className="relative w-full max-w-[280px] sm:max-w-none aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-black group transition-all duration-300 hover:shadow-purple-500/20">
+                                        {playingVideoId === video.id ? (
+                                            <iframe
+                                                src={`${video.embedUrl}?autoplay=1`}
+                                                title={video.title}
+                                                className="w-full h-full border-0 rounded-3xl"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowFullScreen
+                                            />
+                                        ) : (
+                                            <button
+                                                type="button"
+                                                onClick={() => setPlayingVideoId(video.id)}
+                                                className="relative w-full h-full group/btn text-left focus:outline-none cursor-pointer"
+                                                aria-label={`Assistir ${video.title}`}
+                                            >
+                                                {/* Capa HD do vídeo */}
+                                                <img
+                                                    src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`}
+                                                    alt={video.title}
+                                                    className="w-full h-full object-cover rounded-3xl transition-transform duration-500 group-hover/btn:scale-105"
+                                                    loading="lazy"
+                                                />
+                                                {/* Gradiente e Botão Play */}
+                                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10 group-hover/btn:from-black/60 transition-colors rounded-3xl flex flex-col items-center justify-center p-4 text-center">
+                                                    <div className="w-16 h-16 rounded-full bg-red-600/90 hover:bg-red-600 text-white flex items-center justify-center shadow-xl group-hover/btn:scale-110 transition-transform mb-3">
+                                                        <Play className="w-7 h-7 fill-white ml-1" />
+                                                    </div>
+                                                    <span className="text-xs font-semibold text-white/90 bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm border border-white/10">
+                                                        Toque para reproduzir
+                                                    </span>
+                                                </div>
+                                            </button>
+                                        )}
                                     </div>
-                                    <span className="mt-3 text-sm font-semibold text-center text-slate-800 dark:text-slate-200">
+                                    <span className="mt-3 text-sm font-semibold text-center text-slate-800 dark:text-slate-200 line-clamp-2 px-1 min-h-[2.5rem] flex items-center justify-center">
                                         {video.title}
                                     </span>
                                 </div>

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { PwaButton, PlayStoreButton } from '@/components/store-buttons';
+import { PwaButton, PlayStoreButton, ApkDownloadButton } from '@/components/store-buttons';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -148,7 +148,7 @@ export default function ControleDonativosPage() {
 
                 <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
                   <PwaButton href="https://controle-de-donativos.vercel.app/" className="shadow-amber-600/25 bg-gradient-to-r from-amber-600 to-emerald-600 hover:from-amber-500 hover:to-emerald-500" />
-                  <PlayStoreButton href="#" />
+                  <PlayStoreButton href="#" /> <ApkDownloadButton href="https://github.com/AvertonDias/controle-de-donativos/releases/download/v1.0.5/controle-de-donativos-v1.0.5.apk" version="v1.0.5" />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-400">

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { PwaButton, PlayStoreButton } from '@/components/store-buttons';
+import { PwaButton, PlayStoreButton, ApkDownloadButton } from '@/components/store-buttons';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { 
@@ -101,7 +101,7 @@ export default function S28DigitalPage() {
 
                 <div className="flex flex-wrap justify-center lg:justify-start gap-5">
                   <PwaButton href="https://s-28-digital.vercel.app/" className="shadow-indigo-500/25 bg-indigo-600 hover:bg-indigo-500" />
-                  <PlayStoreButton href="#" />
+                  <PlayStoreButton href="#" /> <ApkDownloadButton href="https://github.com/AvertonDias/S-28-digital/releases/download/v1.0.9/s28-digital-v1.0.9.apk" version="v1.0.9" />
                 </div>
               </motion.div>
 

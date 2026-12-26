@@ -93,7 +93,7 @@ export default function MeuOrcamentoPage() {
 
                 <div className="flex flex-wrap justify-center lg:justify-start gap-5">
                   <PwaButton href="https://meuorcamento.vercel.app/" className="shadow-blue-500/25" />
-                  <PlayStoreButton href="#" />
+                  <PlayStoreButton href="#" /><a href="https://github.com/AvertonDias/Meu-Orcamento/releases/download/v1.0.0/meu-orcamento-v1.0.0.apk" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 text-white font-semibold shadow-lg shadow-blue-500/25 hover:bg-blue-500 transition">Baixar aplicativo do Meu Orçamento</a>
                 </div>
               </motion.div>
 

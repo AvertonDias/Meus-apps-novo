@@ -91,3 +91,20 @@ export function PlayStoreButton({ href, className }: { href: string, className?:
     </div>
   );
 }
+export function ApkDownloadButton({ href, version, className }: { href: string, version?: string, className?: string }) {
+return (
+<motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+<Button asChild className={cn('h-16 px-6 bg-emerald-600 hover:bg-emerald-500 text-white border-none rounded-2xl shadow-lg shadow-emerald-600/20', className)}>
+<a href={href} download className='flex items-center gap-4'>
+<div className='p-1.5 bg-white/10 rounded-lg backdrop-blur-md border border-white/20'>
+<FaAndroid className='h-6 w-6' />
+</div>
+<div className='flex flex-col items-start leading-tight'>
+<span className='text-[10px] uppercase tracking-widest opacity-80 font-bold'>Android APK {version}</span>
+<span className='text-base font-bold'>Baixar aplicativo</span>
+</div>
+</a>
+</Button>
+</motion.div>
+);
+}

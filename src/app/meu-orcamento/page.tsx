@@ -93,7 +93,7 @@ export default function MeuOrcamentoPage() {
 
                 <div className="flex flex-wrap justify-center lg:justify-start gap-5">
                   <PwaButton href="https://meuorcamento.vercel.app/" className="shadow-blue-500/25" />
-                  <PlayStoreButton href="#" /><ApkDownloadButton href="https://github.com/AvertonDias/Meu-Orcamento/releases/download/v1.0.2/meu-orcamento-v1.0.2.apk" version="v1.0.2" />
+                  <PlayStoreButton href="#" /><ApkDownloadButton href="https://github.com/AvertonDias/Meu-Orcamento/releases/download/v1.0.3/meu-orcamento-v1.0.3.apk" version="v1.0.3" />
                 </div>
               </motion.div>
 

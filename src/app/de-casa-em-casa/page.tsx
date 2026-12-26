@@ -150,7 +150,7 @@ export default function DeCasaEmCasaPage() {
                 </p>
                 <div className="flex flex-wrap justify-center lg:justify-start gap-4">
                   <PwaButton href="https://de-casa-em-casa.vercel.app/" className="shadow-purple-600/20" />
-                  <PlayStoreButton href="#" />
+                  <PlayStoreButton href="#" />                 <ApkDownloadButton href="https://github.com/AvertonDias/De-Casa-em-Casa/releases/download/v1.0.9/de-casa-em-casa-v1.0.9.apk" version="v1.0.9" />
                 </div>
               </motion.div>
 

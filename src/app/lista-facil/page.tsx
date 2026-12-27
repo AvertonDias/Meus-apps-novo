@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { PwaButton, PlayStoreButton } from '@/components/store-buttons';
+import { PwaButton, ApkDownloadButton } from '@/components/store-buttons';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { 
@@ -72,7 +72,7 @@ export default function ListaFacilPage() {
         
                 <div className="flex flex-wrap justify-center lg:justify-start gap-5">
                   <PwaButton href="https://lista-de-limpeza-facil.vercel.app/" className="shadow-emerald-500/20" />
-                  <PlayStoreButton href="#" />
+                  <ApkDownloadButton href="https://github.com/AvertonDias/lista-limpeza-facil/releases/download/v0.1.3/Lista-Facil-v0.1.3.apk" />
                 </div>
               </motion.div>
         

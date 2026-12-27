@@ -148,7 +148,7 @@ export default function ControleDonativosPage() {
 
                 <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
                   <PwaButton href="https://controle-de-donativos.vercel.app/" className="shadow-amber-600/25 bg-gradient-to-r from-amber-600 to-emerald-600 hover:from-amber-500 hover:to-emerald-500" />
-                  <PlayStoreButton href="#" /> <ApkDownloadButton href="https://github.com/AvertonDias/controle-de-donativos/releases/download/v1.0.5/controle-de-donativos-v1.0.5.apk" version="v1.0.5" />
+                  <PlayStoreButton href="#" /> <ApkDownloadButton href="https://github.com/AvertonDias/controle-de-donativos/releases/download/v1.0.6/controle-de-donativos-v1.0.6.apk" version="v1.0.6" />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-400">

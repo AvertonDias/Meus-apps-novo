@@ -72,7 +72,7 @@ export default function ListaFacilPage() {
         
                 <div className="flex flex-wrap justify-center lg:justify-start gap-5">
                   <PwaButton href="https://lista-de-limpeza-facil.vercel.app/" className="shadow-emerald-500/20" />
-                  <ApkDownloadButton href="https://github.com/AvertonDias/lista-limpeza-facil/releases/download/v0.1.3/Lista-Facil-v0.1.3.apk" />
+                  <ApkDownloadButton href="https://github.com/AvertonDias/lista-limpeza-facil/releases/download/v0.1.4/Lista-Facil-v0.1.4.apk" />
                 </div>
               </motion.div>
         
@@ -91,7 +91,7 @@ export default function ListaFacilPage() {
                       transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                     >
                       <Image 
-                        src="/ListaFacil/Lista fácil ico.png" 
+                        src="/ListaFacil/Lista_f_cil_ico_17_71q0.png" 
                         alt="Lista Fácil Logo" 
                         width={200}
                         height={200}

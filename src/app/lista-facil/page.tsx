@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image';
+import { useEffect, useState } from 'react';import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { PwaButton, ApkDownloadButton } from '@/components/store-buttons';
 import { Button } from '@/components/ui/button';
@@ -33,7 +33,7 @@ const howItWorks = [
     { step: 4, title: "Notificação", description: "Você recebe um alerta instantâneo sobre a nova demanda na sua lista." }
 ];
 
-export default function ListaFacilPage() {
+export default function ListaFacilPage() { const [apkVersion, setApkVersion] = useState('v0.1.10'); useEffect(() => { fetch(`https://lista-de-limpeza-facil.vercel.app/apk-version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(d => { if (d?.version) setApkVersion(`v${d.version}`); }).catch(() => {}); }, []);
   return (
     <div className="flex min-h-screen flex-col bg-white dark:bg-slate-950">
       <main className="flex-1">
@@ -72,7 +72,7 @@ export default function ListaFacilPage() {
         
                 <div className="flex flex-wrap justify-center lg:justify-start gap-5">
                   <PwaButton href="https://lista-de-limpeza-facil.vercel.app/" className="shadow-emerald-500/20" />
-                  <ApkDownloadButton href="https://github.com/AvertonDias/lista-limpeza-facil/releases/download/v0.1.4/Lista-Facil-v0.1.4.apk" />
+                  <ApkDownloadButton href="https://lista-de-limpeza-facil.vercel.app/apk/lista-facil.apk" version={apkVersion} />
                 </div>
               </motion.div>
         

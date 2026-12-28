@@ -101,7 +101,7 @@ export default function S28DigitalPage() {
 
                 <div className="flex flex-wrap justify-center lg:justify-start gap-5">
                   <PwaButton href="https://s-28-digital.vercel.app/" className="shadow-indigo-500/25 bg-indigo-600 hover:bg-indigo-500" />
-                  <PlayStoreButton href="#" /> <ApkDownloadButton href="https://github.com/AvertonDias/S-28-digital/releases/download/v1.1.0/s28-digital-v1.1.0.apk" version="v1.1.0" />
+                  <PlayStoreButton href="#" /> <ApkDownloadButton href="https://github.com/AvertonDias/S-28-digital/releases/download/v1.1.3/s28-digital-v1.1.3.apk" version="v1.1.3" />
                 </div>
               </motion.div>
 
